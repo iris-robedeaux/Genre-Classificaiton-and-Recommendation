@@ -17,16 +17,17 @@ from scipy.spatial.distance import pdist
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_score
+from sklearn.model_selection import train_test_split
 
 sns.set_theme(style="whitegrid")
 
 # %% Configuration
 CSV_PATH = "./data/song_genres_copy.csv"          # <-- change to your file
-MAX_SONGS = 5000                # hierarchical clustering is O(n^2) in memory; sample if larger
+MAX_SONGS = 12000                # hierarchical clustering is O(n^2) in memory; sample if larger
 LINKAGE_METHOD = "ward"         # 'ward', 'average', 'complete', 'single'
 K_RANGE = range(2, 16)          # cluster counts to evaluate
-N_CLUSTERS = None               # set an int to override the automatically chosen k
-RANDOM_STATE = 42
+N_CLUSTERS = 8               # set an int to override the automatically chosen k
+RANDOM_STATE = 24
 
 FEATURES = [
     "danceability", "energy", "key", "loudness", "speechiness",
@@ -219,6 +220,7 @@ for c in sorted(df["cluster"].unique()):
     sample = df[df["cluster"] == c].head(5)
     print(sample[name_cols + ["danceability", "energy", "valence", "tempo"]].to_string(index=False)
           if name_cols else sample[FEATURES].to_string(index=False))
+
 
 # %% Save results
 df.to_csv("songs_with_clusters.csv", index=False)
