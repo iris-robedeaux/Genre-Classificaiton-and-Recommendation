@@ -1,0 +1,12 @@
+name: song-genre-clustering
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=1.24
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - seaborn>=0.13
+  - scipy>=1.10
+  - scikit-learn>=1.3
+  - ipykernel        # optional: run the # %% cells in VS Code or Jupyter
