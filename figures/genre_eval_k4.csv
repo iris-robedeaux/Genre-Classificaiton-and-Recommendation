@@ -1,0 +1,5 @@
+,ARI,NMI,homogeneity,completeness,hit_rate
+Ward (k=4),0.237,0.284,0.231,0.369,0.542
+K-means (k=4),0.247,0.34,0.278,0.439,0.57
+Shuffled labels (mean),0.0,0.001,0.001,0.001,0.377
+Shuffled labels (sd),0.001,0.0,0.0,0.0,0.0

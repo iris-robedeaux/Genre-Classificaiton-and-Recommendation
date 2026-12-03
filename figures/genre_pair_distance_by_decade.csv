@@ -1,0 +1,25 @@
+pair,decade,distance,lo,hi,n_a,n_b
+Pop – R&B / Soul,1990,0.996,0.628,1.416,22,124
+Pop – R&B / Soul,2000,0.286,0.242,0.592,89,155
+Pop – R&B / Soul,2010,0.735,0.595,0.962,461,177
+Pop – R&B / Soul,2020,0.831,0.622,1.122,123,104
+Pop – Electronic,1990,2.764,2.301,3.436,22,22
+Pop – Electronic,2000,2.095,1.866,2.406,89,90
+Pop – Electronic,2010,0.7,0.636,0.782,461,783
+Pop – Electronic,2020,0.605,0.511,0.766,123,323
+Pop – Hip-hop / Rap,1990,1.221,0.947,1.746,22,45
+Pop – Hip-hop / Rap,2000,1.238,0.95,1.546,89,231
+Pop – Hip-hop / Rap,2010,1.837,1.703,2.003,461,701
+Pop – Hip-hop / Rap,2020,2.017,1.767,2.271,123,274
+Pop – Rock / Metal,1990,1.405,1.209,1.755,22,186
+Pop – Rock / Metal,2000,1.394,1.199,1.644,89,233
+Pop – Rock / Metal,2010,0.851,0.726,1.03,461,182
+Pop – Rock / Metal,2020,1.309,1.066,1.7,123,27
+Rock / Metal – Country / Folk,1990,2.253,2.095,2.457,186,132
+Rock / Metal – Country / Folk,2000,1.931,1.811,2.094,233,529
+Rock / Metal – Country / Folk,2010,1.472,1.3,1.656,182,1063
+Rock / Metal – Country / Folk,2020,2.116,1.578,2.716,27,65
+Electronic – Hip-hop / Rap,1990,2.996,2.564,3.526,22,45
+Electronic – Hip-hop / Rap,2000,2.899,2.703,3.116,90,231
+Electronic – Hip-hop / Rap,2010,2.01,1.881,2.146,783,701
+Electronic – Hip-hop / Rap,2020,2.095,1.91,2.292,323,274
