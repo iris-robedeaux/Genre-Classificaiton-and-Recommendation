@@ -21,7 +21,10 @@ song-genre-clustering/
 ├── requirements.txt          # pip dependencies
 ├── environment.yml           # conda environment
 ├── data/
-│   └── README.md             # how to get song_genres_copy.csv (not in git)
+│   └── Basic Clustering Figures for k=4 and k=8
+│   └── Basic Clustering Figures for k=4 and k=8
+│   └── └── Raw: Song data with track metadata
+│   └── └── Processed: Song data with assigned clusters
 ├── src/
 │   ├── song_genre_clustering.py   # full pipeline: clustering, evaluation, figures
 │   └── compare_heidbreder.py      # comparison with prior supervised work
