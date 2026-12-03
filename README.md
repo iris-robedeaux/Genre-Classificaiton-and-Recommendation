@@ -21,7 +21,10 @@ song-genre-clustering/
 ├── requirements.txt          # pip dependencies
 ├── environment.yml           # conda environment
 ├── data/
-│   └── README.md             # how to get song_genres_copy.csv (not in git)
+│   └── Basic Clustering Figures for k=4 and k=8
+│   └── Basic Clustering Figures for k=4 and k=8
+│   └── └── Raw: Song data with track metadata
+│   └── └── Processed: Song data with assigned clusters
 ├── src/
 │   ├── song_genre_clustering.py   # full pipeline: clustering, evaluation, figures
 │   └── compare_heidbreder.py      # comparison with prior supervised work
@@ -48,9 +51,6 @@ conda activate song-genre-clustering
 ```
 
 ## Data
-
-Place the dataset at `data/song_genres_copy.csv` (see [`data/README.md`](data/README.md)). It is about 50 MB, so it is not stored in this repository.
-
 The CSV has one row per song per genre tag: 132,491 rows for 16,925 unique songs, with 1,809 distinct tags. The script collapses it to one row per song (keyed on `id`) and keeps every tag in a list. Without that step, the same song would be clustered several times.
 
 ## Running
