@@ -30,7 +30,7 @@ from sklearn.metrics import (silhouette_score, adjusted_rand_score,
 sns.set_theme(style="whitegrid")
 
 # %% Configuration
-CSV_PATH = "./data/song_genres_copy.csv"          # <-- change to your file
+CSV_PATH = "./data/processed/song_genres_copy.csv"          # <-- change to your file
 MAX_SONGS = 12000                # hierarchical clustering is O(n^2) in memory; sample if larger
 LINKAGE_METHOD = "ward"         # 'ward', 'average', 'complete', 'single'
 K_RANGE = range(2, 16)          # cluster counts to evaluate
@@ -38,7 +38,7 @@ N_CLUSTERS = 4               # set an int to override the automatically chosen k
 RANDOM_STATE = 24
 N_PERMUTATIONS = 50             # shuffles for the random-label baseline
 FIG_DIR = Path("figures")       # every figure is also saved here
-SHOW_PLOTS = True               # False = save figures only (e.g. when running headless)
+SHOW_PLOTS = False               # False = save figures only (e.g. when running headless)
 
 FEATURES = [
     "danceability", "energy", "key", "loudness", "speechiness",
@@ -817,3 +817,73 @@ for col in ["genres", "families"]:
         out[col] = out[col].apply("; ".join)
 out.to_csv("songs_with_clusters.csv", index=False)
 print("Saved songs_with_clusters.csv")
+
+# %% Genre makeup of the data
+# Left: each song counted once, under its main genre family.
+# Right: share of songs tagged with each family at all (a song can count in several,
+# so these bars add up to more than 100%).
+# Also saves a transparent copy for slides.
+if HAS_GENRES:
+    n_songs = len(df)
+    main_counts = df["primary_family"].value_counts()
+    any_counts = pd.Series(Counter(f for fams in df["families"] for f in fams))
+    order = main_counts.index.tolist() + [f for f in any_counts.index if f not in main_counts.index]
+    main_counts = main_counts.reindex(order, fill_value=0)
+    any_counts = any_counts.reindex(order, fill_value=0)
+
+    bar_color = "#2F5FC4"
+    fig, axes = plt.subplots(1, 2, figsize=(15, 0.45 * len(order) + 2), sharey=True, sharex=True)
+    for ax, counts, title in [
+        (axes[0], main_counts, "Main genre family (each song counted once)"),
+        (axes[1], any_counts, "Songs tagged with each family (any tag)"),
+    ]:
+        share = counts / n_songs
+        ax.barh(order, share, color=bar_color)
+        for i, (c, s) in enumerate(zip(counts, share)):
+            ax.text(s + 0.005, i, f"{s:.1%}  ({c:,})" if s < 0.01 else f"{s:.0%}  ({c:,})", va="center", fontsize=10)
+        ax.set_title(title)
+        ax.set_xlabel("Share of songs")
+        ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+        ax.grid(axis="y", visible=False)
+    axes[0].set_xlim(0, any_counts.max() / n_songs * 1.3)
+    axes[0].invert_yaxis()   # largest family on top
+    fig.suptitle(f"Genre makeup of the clustered sample ({n_songs:,} songs)", fontsize=14)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "genre_makeup_transparent.png", dpi=200, transparent=True,
+                bbox_inches="tight")
+    finish_fig("genre_makeup")
+
+    makeup = pd.DataFrame({"main_family_songs": main_counts,
+                           "main_family_share": (main_counts / n_songs).round(3),
+                           "tagged_songs": any_counts,
+                           "tagged_share": (any_counts / n_songs).round(3)})
+    makeup.to_csv(FIG_DIR / "genre_makeup.csv")
+    show(makeup)
+
+# %% Genre makeup of the data
+# Each song counted once, under its main genre family.
+# Also saves a transparent copy for slides.
+if HAS_GENRES:
+    n_songs = len(df)
+    main_counts = df["primary_family"].value_counts()
+    share = main_counts / n_songs
+
+    fig, ax = plt.subplots(figsize=(9, 0.45 * len(main_counts) + 1.5))
+    ax.barh(main_counts.index, share, color="#2F5FC4")
+    for i, (c, s) in enumerate(zip(main_counts, share)):
+        label = f"{s:.1%}  ({c:,})" if s < 0.01 else f"{s:.0%}  ({c:,})"
+        ax.text(s + 0.005, i, label, va="center", fontsize=10)
+    ax.invert_yaxis()   # largest family on top
+    ax.set_xlim(0, share.max() * 1.25)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("Share of songs")
+    ax.grid(axis="y", visible=False)
+    ax.set_title(f"Genre makeup of the clustered sample ({n_songs:,} songs, main genre family)")
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "genre_makeup_transparent.png", dpi=200, transparent=True,
+                bbox_inches="tight")
+    finish_fig("genre_makeup")
+
+    makeup = pd.DataFrame({"songs": main_counts, "share": share.round(3)})
+    makeup.to_csv(FIG_DIR / "genre_makeup.csv")
+    show(makeup)
